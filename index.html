@@ -1,0 +1,326 @@
+ 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Сила Я Есмь — Практика трансформации сознания</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- AOS Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --text: #f5f0e6;
+      --accent: #8b5cf6;
+      --accent-light: #c084fc;
+      --accent-dark: #6d28d9;
+      --gold: #e5d5b8;
+      --glass: rgba(30, 30, 50, 0.25);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+    
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a0f2e 100%);
+    }
+    
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(139,92,246,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    h1 {
+      font-size: clamp(4.5rem, 12vw, 9rem);
+      background: linear-gradient(90deg, #c084fc, #e5d5b8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 0 40px rgba(139,92,246,0.4);
+    }
+    
+    .subtitle {
+      font-size: 1.6rem;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.9;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0.8rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(139,92,246,0.25);
+    }
+    
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(139,92,246,0.45);
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    }
+    
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent-light);
+    }
+    
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+    
+    /* Sections */
+    section {
+      padding: 120px 0;
+    }
+    
+    h2 {
+      font-size: 3.8rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, #a78bfa, #e5d5b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .intro-text {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      font-size: 1.25rem;
+      text-align: center;
+      opacity: 0.92;
+    }
+    
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    
+    .lesson-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(139,92,246,0.18);
+      border-radius: 20px;
+      padding: 2.2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+    }
+    
+    .lesson-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--accent-light);
+      box-shadow: 0 20px 50px rgba(139,92,246,0.2);
+    }
+    
+    .lesson-icon {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      background: #000;
+      margin: 3rem 0;
+    }
+    
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    
+    .center-btn {
+      text-align: center;
+      margin: 4rem 0;
+    }
+    
+    footer {
+      background: #05050a;
+      padding: 5rem 0 3rem;
+      text-align: center;
+      font-size: 1.1rem;
+      opacity: 0.7;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: clamp(3.5rem, 10vw, 6rem); }
+      h2 { font-size: 2.8rem; }
+      section { padding: 80px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section id="hero" data-aos="fade-up">
+    <div class="hero-content">
+      <h1>Сила Я Есмь</h1>
+      <p class="subtitle">Практика квантовой трансформации сознания • Внутренний мир • Изобилие • Освобождение от страхов и одиночества</p>
+      
+      <a href="https://vkvideo.ru/video-186690269_456239306" class="btn" target="_blank">Начать — Видео-обзор</a>
+      <a href="https://telegra.ph/Sila-YA-Esm-5-neozhidannyh-urokov-iz-praktiki-transformacii-soznaniya-dlya-obreteniya-vnutrennego-mira-i-izobiliya-03-17" class="btn btn-outline" target="_blank">5 неожиданных уроков</a>
+    </div>
+  </section>
+
+  <!-- Описание -->
+  <section class="container" data-aos="fade-up" data-aos-delay="100">
+    <h2>Что это за практика?</h2>
+    <p class="intro-text">
+      «Сила Я Есмь» — мощная технология перепрограммирования реальности на уровне сознания. Она сочетает глубочайшие метафизические принципы с современной психологией. Практика помогает отпустить самобичевание, очистить подсознание Фиолетовым пламенем Сен-Жермена, утвердить Божественное изобилие на всех уровнях, увидеть совершенство через Око Бога и растворить иллюзию одиночества в состоянии «Бутона Розы». Ты становишься сознательным Творцом своей жизни.
+    </p>
+
+    <div class="lessons-grid">
+      <div class="lesson-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="lesson-icon"><i class="fas fa-heart"></i></div>
+        <h3>1. Прощение — это Божественное милосердие</h3>
+        <p>Радикальное принятие себя, а не достижение</p>
+      </div>
+      <div class="lesson-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="lesson-icon"><i class="fas fa-fire"></i></div>
+        <h3>2. Фиолетовое пламя — антисептик души</h3>
+        <p>Трансмутует негатив, очищает память и карму</p>
+      </div>
+      <div class="lesson-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="lesson-icon"><i class="fas fa-coins"></i></div>
+        <h3>3. Изобилие — твоё естественное состояние</h3>
+        <p>Утверждается на сверхсознании, сознании и подсознании</p>
+      </div>
+      <div class="lesson-card" data-aos="zoom-in" data-aos-delay="500">
+        <div class="lesson-icon"><i class="fas fa-eye"></i></div>
+        <h3>4. Трудности — лишь дефект зрения</h3>
+        <p>Око Бога открывает совершенство за хаосом</p>
+      </div>
+      <div class="lesson-card" data-aos="zoom-in" data-aos-delay="600">
+        <div class="lesson-icon"><i class="fas fa-flower-tulip"></i></div>
+        <h3>5. Одиночество — иллюзия</h3>
+        <p>Состояние «Бутона Розы» возвращает Единство</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Видео-обзор -->
+  <section class="container" data-aos="fade-up">
+    <h2>Видео-обзор практики</h2>
+    <div class="video-wrapper">
+      <iframe src="https://vk.com/video_ext.php?oid=-186690269&id=456239306&hd=2" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p style="text-align:center; opacity:0.9;">7–10 минут, чтобы почувствовать энергию и понять суть</p>
+  </section>
+
+  <!-- Полная практика -->
+  <section class="container" data-aos="fade-up">
+    <h2>Полная запись практики</h2>
+    <div class="video-wrapper">
+      <iframe src="https://vk.com/video_ext.php?oid=-186690269&id=456239307&hd=2" frameborder="0" allowfullscreen></iframe>
+    </div>
+    <p style="text-align:center; opacity:0.9;">40–60 минут в тишине, с закрытыми глазами, в безопасном пространстве</p>
+  </section>
+
+  <!-- Аудио -->
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>Аудио-подкасты для глубокого погружения</h2>
+    <p style="margin-bottom: 2rem; text-align:center; opacity:0.9;">Слушай в дороге, перед сном или во время прогулки</p>
+    <a href="https://vk.com/audio-186690269_456239089_8fd34e3884eef3d0b5" class="btn" target="_blank">
+      <i class="fas fa-headphones" style="margin-right:0.8rem;"></i> Перейти к подкастам
+    </a>
+  </section>
+
+  <!-- PDF -->
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>Скачать PDF-руководство</h2>
+    <p style="margin-bottom: 2rem; text-align:center; opacity:0.9;">Подробные инструкции, тексты, аффирмации, дневник наблюдений (Divine_Presence_Architecture.pdf)</p>
+    <a href="https://drive.google.com/file/d/1zPrLZ9sHhMcUWNnEgbiYvHvZH2YMkLAi/view?usp=drivesdk" class="btn" target="_blank">
+      <i class="fas fa-file-pdf" style="margin-right:0.8rem;"></i> Открыть PDF
+    </a>
+  </section>
+
+  <!-- Блог -->
+  <section class="container center-btn" data-aos="fade-up">
+    <h2>5 неожиданных уроков</h2>
+    <p style="margin-bottom: 2rem; text-align:center; opacity:0.9;">Запись в блоге от 17 марта 2026</p>
+    <a href="https://telegra.ph/Sila-YA-Esm-5-neozhidannyh-urokov-iz-praktiki-transformacii-soznaniya-dlya-obreteniya-vnutrennego-mira-i-izobiliya-03-17" class="btn btn-outline" target="_blank">
+      <i class="fas fa-book-open" style="margin-right:0.8rem;"></i> Читать статью
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Сила Я Есмь — твой ключ к внутренней свободе и потоку изобилия</p>
+    <p style="margin-top:1rem; font-size:0.95rem;">2026 • С любовью к твоему Свету</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-out'
+    });
+  </script>
+</body>
+</html>
